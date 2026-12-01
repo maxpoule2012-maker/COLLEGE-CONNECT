@@ -1,26 +1,39 @@
 # COLLÈGE CONNECT — Ton collège, autrement
 
-Application de vie scolaire et de communauté. La protection des mineurs, la confidentialité et la séparation des rôles sont des exigences fondamentales.
+Prototype d'interface web pour la vie du collège. Le dépôt contient une première interface responsive, des rubriques de démonstration et des liens vers les portails officiels PRONOTE et ÉduConnect.
 
-## Principes de sécurité
+## État réel du projet
 
-- Authentification réelle et autorisations vérifiées côté serveur.
-- Accès limité au strict nécessaire selon le rôle et l'établissement.
-- Les signalements sensibles concernant des élèves sont réservés aux adultes explicitement habilités.
-- Le jeune super-administrateur technique ne peut jamais consulter les signalements sensibles ni les dossiers de protection.
-- Pas de publication ni de messagerie ouverte par défaut aux comptes non vérifiés.
-- Journalisation des actions administratives sans inscrire de données sensibles dans les journaux.
-- Sauvegardes, restauration testée et revue de sécurité avant mise en service.
-- Toute modification préparée par CONNECT AI — ADMIN doit être validée par une personne autorisée avant publication.
+- Interface React + TypeScript + Vite : présente.
+- Rubriques Accueil, Classes, Messages, Agenda et Communauté : interface de démonstration, pas encore reliée à des données.
+- Accès PRONOTE et ÉduConnect : liens vers les portails officiels ; l'authentification se fait sur ces sites, jamais dans COLLÈGE CONNECT.
+- Connexion par lien e-mail : code préparé, mais nécessite un projet Supabase et sa configuration.
+- Espace d'administration, gestion des comptes/classes, personnalisation du collège et import de logo : pas encore implémentés.
+- Aucune donnée réelle d'élève ne doit être saisie dans cette version.
 
-## Rôles envisagés
+## Publication GitHub Pages
 
-Élève, ancien élève, professeur, direction, administrateur d'établissement et administrateur technique autorisé.
+Le workflow de compilation est dans `.github/workflows/build.yml` et la publication dans `.github/workflows/deploy-pages.yml`.
 
-## Déploiement
+Pour autoriser la publication :
+1. Ouvrir **Settings → Pages** dans le dépôt GitHub.
+2. Dans **Build and deployment**, sélectionner **GitHub Actions** comme source.
+3. Relancer le workflow **Deploy COLLÈGE CONNECT to GitHub Pages** dans l'onglet Actions.
 
-Le projet privilégiera des offres gratuites au démarrage, avec des services pouvant évoluer vers une offre payante si l'usage, le stockage ou les exigences de disponibilité dépassent les quotas gratuits. Les limites des offres gratuites devront être vérifiées avant toute mise en production.
+La compilation peut réussir même si Pages n'est pas activé ; dans ce cas, le déploiement renvoie une erreur 404.
 
-## Statut
+## Sécurité et mise en service
 
-Initialisation du dépôt. Les fonctionnalités ne sont pas encore implémentées et ce dépôt ne doit pas être considéré comme prêt pour accueillir des données réelles d'élèves.
+Avant tout usage avec des élèves : validation par l'établissement, analyse RGPD, information des familles selon le contexte, règles de conservation, contrôle des accès et revue de sécurité. Les signalements de protection doivent rester réservés aux professionnels habilités et ne doivent jamais être exposés aux comptes techniques.
+
+Les rôles prévus sont élève, ancien élève, professeur, direction, administrateur d'établissement et administrateur technique. Les privilèges sensibles doivent être attribués côté serveur par une personne autorisée, jamais depuis le navigateur.
+
+## Développement
+
+```bash
+npm install
+npm run dev
+npm run build
+```
+
+Variables Supabase à configurer dans l'environnement de déploiement : `VITE_SUPABASE_URL` et `VITE_SUPABASE_ANON_KEY`. Ne jamais placer de clé secrète ou de mot de passe administrateur dans le code source.
