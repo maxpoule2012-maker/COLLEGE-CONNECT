@@ -51,6 +51,11 @@ export default function App() {
         <article className="feature-card peach"><div className="card-icon"><MessageCircle/></div><h3>Discutons ensemble</h3><p>Des échanges organisés dans des espaces adaptés et sécurisés.</p><span>En préparation <CheckCircle2 size={15}/></span></article>
         <article className="feature-card lilac"><div className="card-icon"><CalendarDays/></div><h3>La vie du collège</h3><p>Les événements, clubs et rendez-vous à ne pas manquer.</p><span>En préparation <CheckCircle2 size={15}/></span></article>
       </div> : <div className="empty-panel"><div className="empty-icon"><BookOpen size={27}/></div><h3>{section} arrive bientôt</h3><p>Cette partie sera activée au fil du développement.</p></div>}
+      <section className="pronote-access">
+        <div className="pronote-symbol"><BookOpen size={24}/></div>
+        <div className="pronote-copy"><span className="eyebrow">SERVICES SCOLAIRES</span><h2>Besoin de consulter PRONOTE ?</h2><p>Ouvre le portail PRONOTE de ton établissement. Tu saisis tes identifiants directement sur le site officiel : ils ne sont pas enregistrés dans COLLÈGE CONNECT.</p></div>
+        <a className="pronote-button" href="https://pronote.net/" target="_blank" rel="noreferrer">Ouvrir PRONOTE <span aria-hidden="true">↗</span></a>
+      </section>
       <section className="access-panel"><div><span className="eyebrow">ACCÈS AU PROJET</span><h2>La connexion arrive à la prochaine étape.</h2><p>La connexion sécurisée par lien e-mail est prête à être branchée. Aucun compte élève n’est créé sur cette version de démonstration.</p><div className="setup-state"><span className={isSupabaseConfigured ? 'state-dot ready' : 'state-dot'}/>{isSupabaseConfigured ? 'Service de connexion configuré' : 'Configuration du service de connexion nécessaire'}</div></div><div className="login-box"><label htmlFor="email">Adresse e-mail</label><input id="email" type="email" placeholder="prenom@exemple.fr" value={email} onChange={e => setEmail(e.target.value)}/><button onClick={requestSignIn}>Recevoir un lien de connexion</button>{notice && <p className="notice" role="status">{notice}</p>}</div></section>
       <footer><span>© COLLÈGE CONNECT</span><span>Un projet au service de la communauté scolaire.</span></footer>
     </main>
